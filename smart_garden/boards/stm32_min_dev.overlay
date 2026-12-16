@@ -1,0 +1,61 @@
+/ {
+    zephyr,user {
+        io-channels = <&adc1 0>;
+    };
+
+    aliases {
+        pump-switch = &pump_node;
+        relay-switch = &relay_node;
+        rgb-led = &rgb_node;
+        lcd-i2c = &i2c1;
+    };
+
+    smart_garden_outputs {
+        compatible = "gpio-leds";
+        pump_node: pump {
+            gpios = <&gpiob 3 GPIO_ACTIVE_HIGH>;
+            label = "USB Water Pump (D3)";
+        };
+        relay_node: relay {
+            gpios = <&gpiob 4 GPIO_ACTIVE_HIGH>;
+            label = "Relay Switch (D5)";
+        };
+        rgb_node: rgb {
+            gpios = <&gpioa 8 GPIO_ACTIVE_HIGH>;
+            label = "WS2812 RGB LED (D7)";
+        };
+    };
+};
+
+&pinctrl {
+    swj-cfg = "jtag-disable";
+};
+
+&i2c1 {
+    status = "okay";
+    pinctrl-0 = <&i2c1_scl_pb8 &i2c1_sda_pb9>;
+    pinctrl-names = "default";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+
+    dht20: dht20@38 {
+        compatible = "aosong,dht20";
+        reg = <0x38>;
+        status = "okay";
+    };
+};
+
+&adc1 {
+    status = "okay";
+    pinctrl-0 = <&adc1_in0_pa0>;
+    pinctrl-names = "default";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    channel@0 {
+        reg = <0>;
+        zephyr,gain = "ADC_GAIN_1";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+        zephyr,resolution = <12>;
+    };
+};

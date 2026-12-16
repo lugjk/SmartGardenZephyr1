@@ -1,0 +1,6 @@
+{
+  "name": "Smart Garden Zephyr Packager",
+  "description": "Zephyr RTOS firmware packager and wiring guide for STM32F103 with OhStem Arduino Uno Shield (DHT20, Soil Moisture, LCD 16x2 I2C, USB Water Pump, RGB LED, Relay).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
